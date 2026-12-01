@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrdreTri {
+  ASC
+  DESC
+}
+
+enum Visibilite {
+  PRIVE
+  PUBLIC
+}
+
+model Utilisateur {
+  id                Int             @id @default(autoincrement())
+  pseudo            String
+  email             String          @unique
+  mot_de_passe_hash String
+  date_creation     DateTime        @default(now())
+
+  performances      Performance[]
+  groupes_crees     Groupe[]        @relation("GroupeCreateur")
+  adhesions         Membre_Groupe[]
+
+  @@map("utilisateur")
+}
+
+model Discipline {
+  id           Int                 @id @default(autoincrement())
+  nom          String              @unique
+  unite_mesure String
+  ordre_tri    OrdreTri
+
+  performances Performance[]
+  groupes      Groupe_Discipline[]
+
+  @@map("discipline")
+}
+
+model Performance {
+  id             Int         @id @default(autoincrement())
+  valeur         Float
+  date_seance    DateTime
+  created_at     DateTime    @default(now())
+  utilisateur_id Int
+  discipline_id  Int
+
+  utilisateur    Utilisateur @relation(fields: [utilisateur_id], references: [id], onDelete: Cascade)
+  discipline     Discipline  @relation(fields: [discipline_id], references: [id], onDelete: Cascade)
+
+  @@map("performance")
+}
+
+model Groupe {
+  id              Int                 @id @default(autoincrement())
+  nom             String
+  visibilite      Visibilite
+  code_invitation String?             @unique
+  createur_id     Int
+  date_creation   DateTime            @default(now())
+
+  createur        Utilisateur         @relation("GroupeCreateur", fields: [createur_id], references: [id])
+  disciplines     Groupe_Discipline[]
+  membres         Membre_Groupe[]
+
+  @@map("groupe")
+}
+
+model Groupe_Discipline {
+  groupe_id     Int
+  discipline_id Int
+
+  groupe        Groupe     @relation(fields: [groupe_id], references: [id], onDelete: Cascade)
+  discipline    Discipline @relation(fields: [discipline_id], references: [id], onDelete: Cascade)
+
+  @@id([groupe_id, discipline_id])
+  @@map("groupe_discipline")
+}
+
+model Membre_Groupe {
+  utilisateur_id Int
+  groupe_id      Int
+  date_adhesion  DateTime    @default(now())
+
+  utilisateur    Utilisateur @relation(fields: [utilisateur_id], references: [id], onDelete: Cascade)
+  groupe         Groupe      @relation(fields: [groupe_id], references: [id], onDelete: Cascade)
+
+  @@id([utilisateur_id, groupe_id])
+  @@map("membre_groupe")
+}
