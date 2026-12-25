@@ -1,0 +1,15 @@
+STRONGER : 
+
+Il suffit d'ouvrir les fichiers dans VS Code : pas besoin de le lancer.
+
+Si tu veux quand meme le lancer, avec Docker Desktop ouvert, dans Command Prompt :
+  npm install
+  docker compose up -d
+  npx prisma migrate dev
+  npx prisma db seed
+  npm run dev
+
+ouvrir sur un navigateur : http://localhost:3000/
+
+Compte d'exemple : lucas.martin@mail.fr / password123
+

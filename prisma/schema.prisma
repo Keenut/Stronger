@@ -1,3 +1,5 @@
+// Le plan de la base : un "model" = une table.
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -7,6 +9,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ASC : le plus petit gagne (un temps). DESC : le plus grand gagne (une charge).
 enum OrdreTri {
   ASC
   DESC
@@ -45,7 +48,7 @@ model Discipline {
 
 model Performance {
   id             Int         @id @default(autoincrement())
-  valeur         Float
+  valeur         Float       // en secondes ou en kg
   date_seance    DateTime
   created_at     DateTime    @default(now())
   utilisateur_id Int
@@ -72,6 +75,7 @@ model Groupe {
   @@map("groupe")
 }
 
+// Quelles disciplines dans quel groupe
 model Groupe_Discipline {
   groupe_id     Int
   discipline_id Int
@@ -83,6 +87,7 @@ model Groupe_Discipline {
   @@map("groupe_discipline")
 }
 
+// Quels utilisateurs dans quel groupe
 model Membre_Groupe {
   utilisateur_id Int
   groupe_id      Int

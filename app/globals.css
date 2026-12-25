@@ -1,0 +1,139 @@
+/* Tout le style du site est ici. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #171717;
+  background: white;
+}
+
+/* --- En-tête --- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #ccc;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* --- Contenu de la page --- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+a {
+  color: inherit;
+}
+
+.titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.carte {
+  display: block;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* --- Boutons (et liens qui ressemblent à un bouton) --- */
+button,
+.bouton {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #171717;
+  border-radius: 6px;
+  background: white;
+  color: #171717;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.noir {
+  background: #171717;
+  color: white;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* --- Formulaires --- */
+label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+
+.erreur {
+  color: #b00020;
+}
+
+/* --- Tableaux --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.moi {
+  background: #e5e5e5;
+  font-weight: bold;
+}
+
+/* --- Téléphone : une seule colonne --- */
+@media (max-width: 600px) {
+  .colonnes {
+    grid-template-columns: 1fr;
+  }
+}

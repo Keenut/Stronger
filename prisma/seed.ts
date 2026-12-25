@@ -1,172 +1,112 @@
-import { PrismaClient, OrdreTri, Visibilite } from "@prisma/client";
+// Remplit la base avec des données d'exemple.
+// Attention : ce script efface d'abord tout ce que contient la base.
+
+import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  // 1. Disciplines
-  const d5k = await prisma.discipline.upsert({
-    where: { nom: "Course 5 km" },
-    update: {},
-    create: { nom: "Course 5 km", unite_mesure: "mm:ss", ordre_tri: OrdreTri.ASC },
-  });
-
-  const d10k = await prisma.discipline.upsert({
-    where: { nom: "Course 10 km" },
-    update: {},
-    create: { nom: "Course 10 km", unite_mesure: "mm:ss", ordre_tri: OrdreTri.ASC },
-  });
-
-  const dBench = await prisma.discipline.upsert({
-    where: { nom: "Développé couché" },
-    update: {},
-    create: { nom: "Développé couché", unite_mesure: "kg", ordre_tri: OrdreTri.DESC },
-  });
-
-  const dSquat = await prisma.discipline.upsert({
-    where: { nom: "Squat" },
-    update: {},
-    create: { nom: "Squat", unite_mesure: "kg", ordre_tri: OrdreTri.DESC },
-  });
-
-  // 2. Utilisateurs (mot de passe: password123)
-  const hash = await bcrypt.hash("password123", 10);
-
-  const usersData = [
-    { pseudo: "Lucas", email: "lucas.martin@mail.fr" },
-    { pseudo: "Yanis", email: "yanis@mail.fr" },
-    { pseudo: "Inès", email: "ines@mail.fr" },
-    { pseudo: "Tom", email: "tom@mail.fr" },
-    { pseudo: "Sarah", email: "sarah@mail.fr" },
-    { pseudo: "Paul", email: "paul@mail.fr" },
-    { pseudo: "Léa", email: "lea@mail.fr" },
-  ];
-
-  const users: Record<string, { id: number; pseudo: string }> = {};
-  for (const u of usersData) {
-    users[u.pseudo] = await prisma.utilisateur.upsert({
-      where: { email: u.email },
-      update: {},
-      create: { pseudo: u.pseudo, email: u.email, mot_de_passe_hash: hash },
-    });
-  }
-
-  // Idempotence : nettoyer performances et groupes avant réinsertion
+  // 1. On vide les tables
   await prisma.performance.deleteMany();
   await prisma.groupe.deleteMany();
+  await prisma.utilisateur.deleteMany();
+  await prisma.discipline.deleteMany();
 
-  // 3. Performances (conformes aux écrans de la maquette)
+  // 2. Les disciplines
+  const course5 = await prisma.discipline.create({
+    data: { nom: "Course 5 km", unite_mesure: "mm:ss", ordre_tri: "ASC" },
+  });
+  const course10 = await prisma.discipline.create({
+    data: { nom: "Course 10 km", unite_mesure: "mm:ss", ordre_tri: "ASC" },
+  });
+  const couche = await prisma.discipline.create({
+    data: { nom: "Développé couché", unite_mesure: "kg", ordre_tri: "DESC" },
+  });
+  const squat = await prisma.discipline.create({
+    data: { nom: "Squat", unite_mesure: "kg", ordre_tri: "DESC" },
+  });
+
+  // 3. Les utilisateurs, tous avec le mot de passe "password123"
+  const mot_de_passe_hash = await bcrypt.hash("password123", 10);
+  const lucas = await prisma.utilisateur.create({
+    data: { pseudo: "Lucas", email: "lucas.martin@mail.fr", mot_de_passe_hash },
+  });
+  const yanis = await prisma.utilisateur.create({
+    data: { pseudo: "Yanis", email: "yanis@mail.fr", mot_de_passe_hash },
+  });
+  const ines = await prisma.utilisateur.create({
+    data: { pseudo: "Inès", email: "ines@mail.fr", mot_de_passe_hash },
+  });
+  const sarah = await prisma.utilisateur.create({
+    data: { pseudo: "Sarah", email: "sarah@mail.fr", mot_de_passe_hash },
+  });
+
+  // 4. Les performances (les temps sont en secondes : 1452 = 24:12)
   await prisma.performance.createMany({
     data: [
-      // Lucas (0 séance en Course 10 km pour tester l'état vide du filtre)
-      { utilisateur_id: users["Lucas"].id, discipline_id: d5k.id, valeur: 1452, date_seance: new Date("2026-11-22") }, // 24:12
-      { utilisateur_id: users["Lucas"].id, discipline_id: dBench.id, valeur: 62.5, date_seance: new Date("2026-11-19") },
-      { utilisateur_id: users["Lucas"].id, discipline_id: d5k.id, valeur: 1503, date_seance: new Date("2026-11-15") }, // 25:03
-      { utilisateur_id: users["Lucas"].id, discipline_id: dSquat.id, valeur: 80, date_seance: new Date("2026-11-12") },
-      { utilisateur_id: users["Lucas"].id, discipline_id: d5k.id, valeur: 1600, date_seance: new Date("2026-11-08") }, // 26:40
-
-      // Yanis
-      { utilisateur_id: users["Yanis"].id, discipline_id: d5k.id, valeur: 1368, date_seance: new Date("2026-11-20") }, // 22:48
-      { utilisateur_id: users["Yanis"].id, discipline_id: d10k.id, valeur: 2830, date_seance: new Date("2026-11-23") }, // 47:10
-      { utilisateur_id: users["Yanis"].id, discipline_id: dBench.id, valeur: 85, date_seance: new Date("2026-11-18") },
-      { utilisateur_id: users["Yanis"].id, discipline_id: dSquat.id, valeur: 110, date_seance: new Date("2026-11-17") },
-
-      // Inès
-      { utilisateur_id: users["Inès"].id, discipline_id: d5k.id, valeur: 1530, date_seance: new Date("2026-11-18") }, // 25:30
-      { utilisateur_id: users["Inès"].id, discipline_id: d10k.id, valeur: 3160, date_seance: new Date("2026-11-21") }, // 52:40
-      { utilisateur_id: users["Inès"].id, discipline_id: dBench.id, valeur: 70, date_seance: new Date("2026-11-19") },
-      { utilisateur_id: users["Inès"].id, discipline_id: dSquat.id, valeur: 95, date_seance: new Date("2026-11-16") },
-
-      // Tom
-      { utilisateur_id: users["Tom"].id, discipline_id: d5k.id, valeur: 1625, date_seance: new Date("2026-11-16") }, // 27:05
-      // Sarah : 0 performance (apparaît non classée "—" dans Run du jeudi)
+      { utilisateur_id: lucas.id, discipline_id: course5.id, valeur: 1452, date_seance: new Date("2026-11-22") },
+      { utilisateur_id: lucas.id, discipline_id: couche.id, valeur: 62.5, date_seance: new Date("2026-11-19") },
+      { utilisateur_id: lucas.id, discipline_id: course5.id, valeur: 1503, date_seance: new Date("2026-11-15") },
+      { utilisateur_id: lucas.id, discipline_id: squat.id, valeur: 80, date_seance: new Date("2026-11-12") },
+      { utilisateur_id: lucas.id, discipline_id: course5.id, valeur: 1600, date_seance: new Date("2026-11-08") },
+      { utilisateur_id: yanis.id, discipline_id: course5.id, valeur: 1368, date_seance: new Date("2026-11-20") },
+      { utilisateur_id: yanis.id, discipline_id: course10.id, valeur: 2830, date_seance: new Date("2026-11-23") },
+      { utilisateur_id: ines.id, discipline_id: course5.id, valeur: 1530, date_seance: new Date("2026-11-18") },
+      { utilisateur_id: ines.id, discipline_id: course10.id, valeur: 3160, date_seance: new Date("2026-11-21") },
+      { utilisateur_id: ines.id, discipline_id: couche.id, valeur: 70, date_seance: new Date("2026-11-19") },
     ],
   });
 
-  // 4. Groupes (5 groupes)
+  // 5. Les groupes, avec leurs disciplines et leurs membres
   await prisma.groupe.create({
     data: {
       nom: "Run du jeudi",
-      visibilite: Visibilite.PRIVE,
+      visibilite: "PRIVE",
       code_invitation: "K7P-29Q",
-      createur_id: users["Yanis"].id,
-      disciplines: { create: [{ discipline_id: d5k.id }, { discipline_id: d10k.id }] },
+      createur_id: yanis.id,
+      disciplines: { create: [{ discipline_id: course5.id }, { discipline_id: course10.id }] },
       membres: {
         create: [
-          { utilisateur_id: users["Yanis"].id },
-          { utilisateur_id: users["Lucas"].id },
-          { utilisateur_id: users["Inès"].id },
-          { utilisateur_id: users["Tom"].id },
-          { utilisateur_id: users["Sarah"].id },
+          { utilisateur_id: yanis.id },
+          { utilisateur_id: lucas.id },
+          { utilisateur_id: ines.id },
+          { utilisateur_id: sarah.id },
         ],
       },
     },
   });
-
   await prisma.groupe.create({
     data: {
       nom: "Team Muscu",
-      visibilite: Visibilite.PUBLIC,
-      createur_id: users["Yanis"].id,
-      disciplines: { create: [{ discipline_id: dBench.id }, { discipline_id: dSquat.id }] },
-      membres: {
-        create: [
-          { utilisateur_id: users["Yanis"].id },
-          { utilisateur_id: users["Inès"].id },
-          { utilisateur_id: users["Lucas"].id },
-          { utilisateur_id: users["Paul"].id },
-          { utilisateur_id: users["Léa"].id },
-        ],
-      },
+      visibilite: "PUBLIC",
+      createur_id: ines.id,
+      disciplines: { create: [{ discipline_id: couche.id }, { discipline_id: squat.id }] },
+      membres: { create: [{ utilisateur_id: ines.id }, { utilisateur_id: lucas.id }] },
     },
   });
-
-  // Lucas n'est PAS membre de "Les Matinaux" (pour tester le 403 et l'adhésion via code M4T-81B)
+  // Lucas n'est pas dans les deux derniers : il pourra les rejoindre.
   await prisma.groupe.create({
     data: {
       nom: "Les Matinaux",
-      visibilite: Visibilite.PRIVE,
+      visibilite: "PRIVE",
       code_invitation: "M4T-81B",
-      createur_id: users["Paul"].id,
-      disciplines: { create: [{ discipline_id: d5k.id }, { discipline_id: d10k.id }] },
-      membres: {
-        create: [{ utilisateur_id: users["Paul"].id }, { utilisateur_id: users["Léa"].id }],
-      },
+      createur_id: sarah.id,
+      disciplines: { create: [{ discipline_id: course5.id }, { discipline_id: course10.id }] },
+      membres: { create: [{ utilisateur_id: sarah.id }] },
     },
   });
-
-  await prisma.groupe.create({
-    data: {
-      nom: "Les Foulées du dimanche",
-      visibilite: Visibilite.PUBLIC,
-      createur_id: users["Paul"].id,
-      disciplines: { create: [{ discipline_id: d10k.id }] },
-      membres: {
-        create: [{ utilisateur_id: users["Paul"].id }, { utilisateur_id: users["Léa"].id }],
-      },
-    },
-  });
-
   await prisma.groupe.create({
     data: {
       nom: "Squat Club",
-      visibilite: Visibilite.PUBLIC,
-      createur_id: users["Paul"].id,
-      disciplines: { create: [{ discipline_id: dSquat.id }] },
-      membres: {
-        create: [{ utilisateur_id: users["Paul"].id }, { utilisateur_id: users["Léa"].id }],
-      },
+      visibilite: "PUBLIC",
+      createur_id: sarah.id,
+      disciplines: { create: [{ discipline_id: squat.id }] },
+      membres: { create: [{ utilisateur_id: sarah.id }] },
     },
   });
 
-  console.log("Seed STRONGER terminé avec succès.");
+  console.log("Données d'exemple ajoutées.");
 }
 
-main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+main().finally(() => prisma.$disconnect());
