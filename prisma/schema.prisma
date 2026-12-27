@@ -48,7 +48,7 @@ model Discipline {
 
 model Performance {
   id             Int         @id @default(autoincrement())
-  valeur         Float       // en secondes ou en kg
+  valeur         Float       // en secondes, ou dans l'unité de la discipline
   date_seance    DateTime
   created_at     DateTime    @default(now())
   utilisateur_id Int

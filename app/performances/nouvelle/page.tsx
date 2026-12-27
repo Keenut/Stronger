@@ -24,7 +24,7 @@ export default function PageNouvellePerformance() {
     charger();
   }, []);
 
-  // L'unité de la discipline choisie : "mm:ss" ou "kg"
+  // L'unité de la discipline choisie : "mm:ss", "kg", "sets"...
   const unite = disciplines.find((d) => d.id === disciplineId)?.unite_mesure;
 
   async function enregistrer(e: React.SyntheticEvent) {

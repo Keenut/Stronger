@@ -157,23 +157,106 @@ main > .carte {
 }
 
 /* --- Icônes --- */
-/* data-sport est écrit dans les pages. Un sport inconnu garde le chronomètre. */
+/* data-sport est écrit dans les pages : chaque sport choisit son icône et le mot
+   affiché au-dessus du résultat. Un sport inconnu garde le chronomètre. */
 [data-sport] {
   --icone: url("/icones/chrono.svg");
   --fond: #ececef;
   --mesure: "Résultat";
 }
 
-[data-sport="Développé couché"],
-[data-sport="Squat"] {
+/* Endurance : icône orange */
+[data-sport^="Course"],
+[data-sport="Semi-marathon"],
+[data-sport="Marathon"] {
+  --icone: url("/icones/course.svg");
+  --fond: #fdeee7;
+  --mesure: "Temps";
+}
+
+[data-sport^="Natation"] {
+  --icone: url("/icones/natation.svg");
+  --fond: #fdeee7;
+  --mesure: "Temps";
+}
+
+[data-sport^="Vélo"] {
+  --icone: url("/icones/velo.svg");
+  --fond: #fdeee7;
+  --mesure: "Temps";
+}
+
+[data-sport^="Rameur"] {
+  --icone: url("/icones/rameur.svg");
+  --fond: #fdeee7;
+  --mesure: "Temps";
+}
+
+[data-sport="Randonnée"] {
+  --icone: url("/icones/randonnee.svg");
+  --fond: #fdeee7;
+  --mesure: "Distance";
+}
+
+/* Musculation */
+[data-sport^="Développé"],
+[data-sport="Squat"],
+[data-sport="Soulevé de terre"] {
   --icone: url("/icones/charge.svg");
   --mesure: "Charge";
 }
 
-[data-sport^="Course"] {
-  --icone: url("/icones/course.svg");
-  --fond: #fdeee7;
+[data-sport="Tractions"],
+[data-sport="Pompes"] {
+  --icone: url("/icones/corps.svg");
+  --mesure: "Répétitions";
+}
+
+[data-sport="Gainage"] {
+  --icone: url("/icones/corps.svg");
   --mesure: "Temps";
+}
+
+/* Raquettes */
+[data-sport="Tennis"],
+[data-sport="Padel"] {
+  --icone: url("/icones/tennis.svg");
+  --mesure: "Sets gagnés";
+}
+
+[data-sport="Ping-pong"] {
+  --icone: url("/icones/ping-pong.svg");
+  --mesure: "Sets gagnés";
+}
+
+[data-sport="Badminton"] {
+  --icone: url("/icones/badminton.svg");
+  --mesure: "Sets gagnés";
+}
+
+/* Ballons, golf et sauts */
+[data-sport="Football"] {
+  --icone: url("/icones/football.svg");
+  --mesure: "Buts";
+}
+
+[data-sport="Basketball"] {
+  --icone: url("/icones/basketball.svg");
+  --mesure: "Points";
+}
+
+[data-sport^="Golf"] {
+  --icone: url("/icones/golf.svg");
+  --mesure: "Coups";
+}
+
+[data-sport^="Saut"] {
+  --icone: url("/icones/saut.svg");
+  --mesure: "Distance";
+}
+
+[data-sport="Saut en hauteur"] {
+  --mesure: "Hauteur";
 }
 
 [data-sport]::before {
@@ -407,7 +490,7 @@ td {
   line-height: 1.15;
 }
 
-/* "Temps" ou "Charge", écrit au-dessus du résultat */
+/* "Temps", "Charge", "Sets gagnés"... écrit au-dessus du résultat */
 .seances td:nth-child(3)::before {
   content: var(--mesure);
   display: block;

@@ -3,6 +3,7 @@
 
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { sports } from "./sports";
 
 const prisma = new PrismaClient();
 
@@ -26,6 +27,7 @@ async function main() {
   const squat = await prisma.discipline.create({
     data: { nom: "Squat", unite_mesure: "kg", ordre_tri: "DESC" },
   });
+  await prisma.discipline.createMany({ data: sports }); // tous les autres sports
 
   // 3. Les utilisateurs, tous avec le mot de passe "password123"
   const mot_de_passe_hash = await bcrypt.hash("password123", 10);

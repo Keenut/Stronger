@@ -11,5 +11,11 @@ Si tu veux quand meme le lancer, avec Docker Desktop ouvert, dans Command Prompt
 
 ouvrir sur un navigateur : http://localhost:3000/
 
+Il faut un fichier .env a la racine, avec DATABASE_URL et JWT_SECRET.
+
+Pour ajouter les nouveaux sports a une base qui contient deja des donnees :
+  npm run sports
+(Ne pas lancer le seed dans ce cas : il efface tout.)
+
 Compte d'exemple : lucas.martin@mail.fr / password123
 

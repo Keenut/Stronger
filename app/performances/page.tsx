@@ -37,6 +37,9 @@ export default function PagePerformances() {
     }
   }
 
+  // Un bouton de filtre seulement pour les disciplines déjà pratiquées
+  const pratiquees = disciplines.filter((d) => performances.some((p) => p.discipline === d.nom));
+
   // On garde les séances de la discipline choisie.
   const visibles = performances.filter(
     (p) => filtre === "Toutes" || p.discipline === filtre
@@ -58,7 +61,7 @@ export default function PagePerformances() {
         >
           Toutes
         </button>
-        {disciplines.map((d) => (
+        {pratiquees.map((d) => (
           <button
             key={d.id}
             className={filtre === d.nom ? "noir" : ""}
