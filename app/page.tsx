@@ -30,7 +30,7 @@ export default function PageConnexion() {
 
   return (
     <>
-      <h1>Suivez vos performances. Défiez vos amis.</h1>
+      <h1 className="accueil">Suivez vos performances. Défiez vos amis.</h1>
       <p className="erreur">{erreur}</p>
 
       <div className="colonnes">

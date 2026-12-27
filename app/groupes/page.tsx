@@ -52,7 +52,12 @@ export default function PageGroupes() {
       <div className="colonnes">
         <div>
           {mesGroupes.map((g) => (
-            <Link key={g.id} className="carte" href={"/groupes/" + g.id}>
+            <Link
+              key={g.id}
+              className="carte"
+              href={"/groupes/" + g.id}
+              data-sport={g.disciplines[0].nom}
+            >
               <strong>{g.nom}</strong>
               <p>
                 {g.visibilite === "PRIVE" ? "Privé" : "Public"} ·{" "}
@@ -76,7 +81,7 @@ export default function PageGroupes() {
           <div className="carte">
             <h2>Groupes publics</h2>
             {groupesPublics.map((g) => (
-              <p key={g.id}>
+              <p key={g.id} className="ligne">
                 {g.nom} <button onClick={() => rejoindre({ groupe_id: g.id })}>Rejoindre</button>
               </p>
             ))}

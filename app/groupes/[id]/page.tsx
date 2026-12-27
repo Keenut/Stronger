@@ -48,7 +48,7 @@ export default function PageGroupe() {
     <>
       <h1>{groupe.nom}</h1>
       {groupe.code_invitation && (
-        <p>
+        <p className="code">
           Code d&apos;invitation : <strong>{groupe.code_invitation}</strong>
         </p>
       )}
@@ -65,7 +65,7 @@ export default function PageGroupe() {
         ))}
       </div>
 
-      <table>
+      <table className="classement">
         <tbody>
           {classement.map((ligne) => (
             <tr key={ligne.utilisateur_id} className={ligne.est_moi ? "moi" : ""}>

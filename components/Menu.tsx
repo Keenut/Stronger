@@ -37,8 +37,12 @@ export default function Menu() {
       {/* Pas de liens sur la page de connexion, dont l'adresse est "/" */}
       {adresse !== "/" && (
         <nav>
-          <Link href="/performances">Mes performances</Link>
-          <Link href="/groupes">Mes groupes</Link>
+          <Link href="/performances" className={adresse.startsWith("/performances") ? "actif" : ""}>
+            Mes performances
+          </Link>
+          <Link href="/groupes" className={adresse.startsWith("/groupes") ? "actif" : ""}>
+            Mes groupes
+          </Link>
           <span>{pseudo}</span>
           <button onClick={deconnecter}>Déconnexion</button>
         </nav>

@@ -71,10 +71,10 @@ export default function PagePerformances() {
 
       {visibles.length === 0 && <p>Aucune performance pour l&apos;instant.</p>}
 
-      <table>
+      <table className="seances">
         <tbody>
           {visibles.map((p) => (
-            <tr key={p.id}>
+            <tr key={p.id} data-sport={p.discipline}>
               <td>{new Date(p.date_seance).toLocaleDateString("fr-FR")}</td>
               <td>{p.discipline}</td>
               <td>{p.valeur_formatee}</td>

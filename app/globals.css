@@ -1,43 +1,90 @@
 /* Tout le style du site est ici. */
 
+/* La police, rangée dans le dossier public */
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  color: #171717;
-  background: white;
+  font-family: "Figtree", Arial, sans-serif;
+  line-height: 1.5;
+  color: #1f1f23;
+  background: #f5f5f6;
 }
 
 /* --- En-tête --- */
 header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 16px 24px;
-  border-bottom: 1px solid #ccc;
+  gap: 36px;
+  min-height: 64px;
+  /* Aligne le menu avec le contenu, large de 912px */
+  padding: 0 max(24px, calc(50% - 456px));
+  border-bottom: 1px solid #e3e3e6;
+  background: white;
+}
+
+header strong {
+  font-size: 21px;
+  font-weight: 850;
 }
 
 nav {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1;
   align-items: center;
-  gap: 16px;
+  gap: 28px;
+}
+
+nav a {
+  padding: 20px 0;
+  font-weight: 600;
+  color: #62626b;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #1f1f23;
+}
+
+/* La rubrique où l'on se trouve */
+nav a.actif {
+  color: #1f1f23;
+  box-shadow: inset 0 -3px #d63f0a;
+}
+
+nav span {
+  margin-left: auto; /* pousse le pseudo à droite */
+  font-weight: 600;
 }
 
 /* --- Contenu de la page --- */
 main {
-  max-width: 900px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 36px 24px 72px;
 }
 
 a {
   color: inherit;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 19px;
 }
 
 .titre {
@@ -45,95 +92,483 @@ a {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.titre h1 {
+  margin: 0;
+}
+
+/* Le titre de la page de connexion, posé sur un plan de ville */
+.accueil {
+  display: flex;
+  align-items: center;
+  min-height: 300px;
+  padding: 32px 55% 32px 40px;
+  border-radius: 12px;
+  font-size: 40px;
+  background: linear-gradient(90deg, #f0f1ee 26%, transparent 44%), url("/carte.svg") right / cover;
+}
+
+/* Le code d'invitation d'un groupe */
+.code {
+  margin: -12px 0 20px;
+  color: #62626b;
+}
+
+.code strong {
+  color: #1f1f23;
 }
 
 .colonnes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 20px;
   align-items: start;
+}
+
+/* La colonne "Mes groupes" quand elle est vide */
+.colonnes div:empty::before {
+  content: "Aucun groupe pour l'instant.";
 }
 
 .carte {
   display: block;
-  padding: 16px;
-  margin-bottom: 16px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #e3e3e6;
+  border-radius: 10px;
   text-decoration: none;
+  background: white;
+}
+
+main > .carte {
+  max-width: 560px;
+}
+
+/* Un groupe public et son bouton, face à face */
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+
+/* --- Icônes --- */
+/* data-sport est écrit dans les pages. Un sport inconnu garde le chronomètre. */
+[data-sport] {
+  --icone: url("/icones/chrono.svg");
+  --fond: #ececef;
+  --mesure: "Résultat";
+}
+
+[data-sport="Développé couché"],
+[data-sport="Squat"] {
+  --icone: url("/icones/charge.svg");
+  --mesure: "Charge";
+}
+
+[data-sport^="Course"] {
+  --icone: url("/icones/course.svg");
+  --fond: #fdeee7;
+  --mesure: "Temps";
+}
+
+[data-sport]::before {
+  content: "";
+  grid-area: icone;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--icone) center / 28px no-repeat var(--fond);
+}
+
+/* Un de mes groupes : icône, nom et disciplines, flèche */
+a.carte {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  grid-template-areas: "icone nom" "icone detail";
+  align-items: center;
+  column-gap: 16px;
+  padding: 18px 48px 18px 18px;
+  margin-bottom: 12px;
+  background: url("/icones/fleche.svg") right 16px center / 20px no-repeat white;
+}
+
+a.carte:hover {
+  border-color: #b9b9c0;
+}
+
+a.carte strong {
+  font-size: 17px;
+}
+
+a.carte p {
+  margin: 0;
+  font-size: 15px;
+  color: #62626b;
 }
 
 /* --- Boutons (et liens qui ressemblent à un bouton) --- */
 button,
 .bouton {
   display: inline-block;
-  padding: 8px 14px;
-  border: 1px solid #171717;
-  border-radius: 6px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid #c9c9cf;
+  border-radius: 8px;
   background: white;
-  color: #171717;
-  font-size: 14px;
+  color: #1f1f23;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
   text-decoration: none;
   cursor: pointer;
 }
 
+button:hover,
+.bouton:hover {
+  background: #f5f5f6;
+}
+
 .noir {
-  background: #171717;
+  border-color: #d63f0a;
+  background: #d63f0a;
   color: white;
+}
+
+.noir:hover {
+  border-color: #b23306;
+  background: #b23306;
+}
+
+/* Les boutons discrets : "Déconnexion" et "Supprimer" */
+nav button,
+.seances button {
+  padding: 9px 12px;
+  border-color: transparent;
+  background: none;
+  color: #62626b;
+  font-weight: 500;
+}
+
+nav button:hover,
+.seances button:hover {
+  background: #fdeee7;
+  color: #b23306;
 }
 
 .filtres {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.filtres button {
+  padding: 9px 16px;
+  border-color: transparent;
+  border-radius: 99px;
+  background: #ececef;
+  font-weight: 600;
+}
+
+.filtres button:hover {
+  background: #dfdfe4;
+}
+
+.filtres .noir,
+.filtres .noir:hover {
+  border-color: #1f1f23;
+  background: #1f1f23;
 }
 
 /* --- Formulaires --- */
 label {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 input,
 select {
   width: 100%;
-  padding: 8px;
-  margin-top: 4px;
-  border: 1px solid #999;
-  border-radius: 6px;
+  min-height: 48px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid #a9a9b2;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font-family: inherit;
   font-size: 16px;
 }
 
-input[type="checkbox"] {
-  width: auto;
+form p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Une case à cocher et son texte, dans un cadre */
+.case {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  margin: 0 6px 10px 0;
+  border: 1px solid #c9c9cf;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.case input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: #d63f0a;
+}
+
+/* Le cadre d'une case cochée */
+.case:has(:checked) {
+  border-color: #d63f0a;
+  background: #fdeee7;
+}
+
+.prive {
+  display: flex;
+  margin: 12px 0 20px;
 }
 
 .erreur {
-  color: #b00020;
+  padding: 11px 14px;
+  margin: 0 0 16px;
+  border-radius: 8px;
+  background: #fde8e8;
+  color: #a01212;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Pas d'erreur : pas de cadre */
+.erreur:empty {
+  display: none;
 }
 
 /* --- Tableaux --- */
-table {
-  width: 100%;
-  border-collapse: collapse;
+table,
+tbody,
+td {
+  display: block;
 }
 
-th,
 td {
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
+  padding: 0;
+}
+
+/* Mes performances : une carte par séance */
+.seances tr {
+  display: grid;
+  grid-template-columns: 48px 1fr 130px auto;
+  grid-template-areas:
+    "icone sport resultat bouton"
+    "icone date  resultat bouton";
+  align-items: center;
+  column-gap: 16px;
+  padding: 16px 12px 16px 18px;
+  margin-bottom: 10px;
+  border: 1px solid #e3e3e6;
+  border-radius: 10px;
+  background: white;
+}
+
+/* Les cellules, dans l'ordre de la page : date, sport, résultat, bouton */
+.seances td:nth-child(1) {
+  grid-area: date;
+  font-size: 15px;
+  color: #62626b;
+}
+
+.seances td:nth-child(2) {
+  grid-area: sport;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.seances td:nth-child(3) {
+  grid-area: resultat;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* "Temps" ou "Charge", écrit au-dessus du résultat */
+.seances td:nth-child(3)::before {
+  content: var(--mesure);
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #62626b;
+}
+
+.seances td:nth-child(4) {
+  grid-area: bouton;
+}
+
+/* Le classement : une ligne par membre */
+.classement {
+  border: 1px solid #e3e3e6;
+  border-radius: 10px;
+  overflow: hidden; /* garde les coins arrondis */
+  background: white;
+}
+
+.classement tr {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px 16px 18px;
+  border-bottom: 1px solid #e3e3e6;
+}
+
+.classement tr:last-child {
+  border-bottom: none;
+}
+
+/* Le rang */
+.classement td:nth-child(1) {
+  text-align: center;
+  font-weight: 700;
+  color: #62626b;
+}
+
+.classement tr:first-child td:nth-child(1) {
+  color: #d63f0a;
+}
+
+/* Le pseudo, avec une icône devant */
+.classement td:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.classement td:nth-child(2)::before {
+  content: "";
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: url("/icones/personne.svg") center / 24px no-repeat #ececef;
+}
+
+/* Le résultat */
+.classement td:nth-child(3) {
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .moi {
-  background: #e5e5e5;
-  font-weight: bold;
+  background: #fdeee7;
+}
+
+.moi td:nth-child(2)::before {
+  background-color: white;
 }
 
 /* --- Téléphone : une seule colonne --- */
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .colonnes {
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  main {
+    padding: 24px 16px 104px; /* de la place en bas pour les onglets */
+  }
+
+  header {
+    min-height: 56px;
+    padding: 0 8px 0 16px;
+  }
+
+  nav {
+    gap: 8px;
+  }
+
+  /* Les deux rubriques deviennent des onglets en bas de l'écran */
+  nav a {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    height: 64px;
+    padding: 36px 0 0;
+    border-top: 1px solid #e3e3e6;
+    background: url("/icones/chrono.svg") center 8px / 26px no-repeat white;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  nav a:nth-child(2) {
+    left: 50%;
+    background-image: url("/icones/groupe.svg");
+  }
+
+  nav a.actif {
+    color: #d63f0a;
+    box-shadow: none;
+  }
+
+  .accueil {
+    align-items: flex-start;
+    min-height: 330px;
+    padding: 24px;
+    font-size: 31px;
+    background: linear-gradient(#f0f1ee 34%, transparent 50%), url("/carte.svg") 72% 100% / auto 230px no-repeat #f0f1ee;
+  }
+
+  .titre .bouton {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Les filtres défilent sur une seule ligne */
+  .filtres {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .filtres button {
+    flex: none;
+  }
+
+  .seances tr {
+    grid-template-columns: 48px 1fr auto;
+    grid-template-areas:
+      "icone sport resultat"
+      "icone date  bouton";
+    column-gap: 12px;
+    padding: 14px 14px 6px;
+  }
+
+  .seances td:nth-child(3) {
+    font-size: 23px;
+    text-align: right;
+  }
+
+  .seances td:nth-child(4) {
+    text-align: right;
+  }
+
+  .seances button {
+    padding: 9px 0;
   }
 }

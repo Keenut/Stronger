@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" preserveAspectRatio="xMaxYMid slice">
+  <rect width="1040" height="340" fill="#f0f1ee"/>
+  <path d="M690 0h190l36 64-28 74-104 24-86-52z" fill="#dbe8d3"/>
+  <path d="M470 340c40-60 30-96 88-124s86 6 128 50 60 48 74 74z" fill="#dbe8d3"/>
+  <path d="M1040 178c-58 6-84 34-150 36s-104 50-128 126h34c26-62 52-92 104-96s92-28 140-34z" fill="#cfe0ea"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="13" d="M380 120c120 26 220-10 330 24s210 30 340-34M560-10c6 90 60 150 50 360M900-10c-22 110 40 200 96 360"/>
+    <path stroke-width="7" d="M430-10l40 130-30 230M650-10l26 144 74 80 30 136M790-10l-6 164 60 80M380 250l110-26 120 10 142-22M960-10l24 118 66 40M380 40l280 26 130-14 270 20M900 340l-20-84 80-76"/>
+  </g>
+  <path d="M486 262c-14-44 4-78 46-92s70 18 112 6 34-66 66-96 92-32 128-8 26 58 58 72 66-4 82 26-2 62-44 74-70-10-106 12-38 44-86 40-66-46-110-44-62 44-104 42-36-10-42-32z" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M486 262c-14-44 4-78 46-92s70 18 112 6 34-66 66-96 92-32 128-8 26 58 58 72 66-4 82 26-2 62-44 74-70-10-106 12-38 44-86 40-66-46-110-44-62 44-104 42-36-10-42-32z" fill="none" stroke="#d63f0a" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="486" cy="262" r="10" fill="#1f1f23" stroke="#fff" stroke-width="4"/>
+  <circle cx="838" cy="72" r="8" fill="#fff" stroke="#d63f0a" stroke-width="4"/>
+</svg>

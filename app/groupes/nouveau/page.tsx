@@ -64,7 +64,7 @@ export default function PageNouveauGroupe() {
 
         <p>Disciplines du groupe</p>
         {disciplines.map((d) => (
-          <label key={d.id}>
+          <label key={d.id} className="case">
             <input
               type="checkbox"
               checked={choisies.includes(d.id)}
@@ -74,7 +74,7 @@ export default function PageNouveauGroupe() {
           </label>
         ))}
 
-        <label>
+        <label className="case prive">
           <input type="checkbox" checked={prive} onChange={() => setPrive(!prive)} />{" "}
           Groupe privé (avec un code d&apos;invitation)
         </label>
