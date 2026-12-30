@@ -25,7 +25,8 @@ export async function setSessionCookie(userId: number) {
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true, // le code JavaScript des pages ne peut pas lire le cookie
     sameSite: "lax", // un autre site ne peut pas envoyer de formulaire à ta place
-    secure: process.env.NODE_ENV === "production", // HTTPS obligatoire une fois en ligne
+    // HTTPS obligatoire une fois en ligne. COOKIE_SECURE=false sert à la démo Docker, sans HTTPS.
+    secure: process.env.NODE_ENV === "production" && process.env.COOKIE_SECURE !== "false",
     maxAge: SEPT_JOURS,
   });
 }

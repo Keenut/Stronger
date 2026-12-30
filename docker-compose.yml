@@ -10,6 +10,23 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck: # dit quand la base est prête à répondre
+      test: ["CMD-SHELL", "pg_isready -U stronger -d stronger"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    container_name: stronger-simple-app
+    environment:
+      DATABASE_URL: postgresql://stronger:stronger@db:5432/stronger
+      COOKIE_SECURE: "false" # la démo est en http://localhost, sans HTTPS
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy # l'application attend que la base soit prête
 
 volumes:
   pgdata:

@@ -2,20 +2,27 @@ STRONGER :
 
 Il suffit d'ouvrir les fichiers dans VS Code : pas besoin de le lancer.
 
-Si tu veux quand meme le lancer, avec Docker Desktop ouvert, dans Command Prompt :
-  npm install
-  docker compose up -d
-  npx prisma migrate dev
-  npx prisma db seed
-  npm run dev
+LANCER L'APPLICATION, avec Docker Desktop ouvert :
+  docker compose up --build
+
+Cette commande demarre la base et l'application, cree les tables et ajoute les
+donnees d'exemple au premier lancement. Les donnees sont gardees ensuite.
 
 ouvrir sur un navigateur : http://localhost:3000/
 
-Il faut un fichier .env a la racine, avec DATABASE_URL et JWT_SECRET.
+Compte d'exemple : lucas.martin@mail.fr / password123
+
+POUR DEVELOPPER (les modifications se voient sans relancer) :
+  copier .env.example et l'appeler .env
+  npm install
+  docker compose up -d db        (seulement la base)
+  npx prisma migrate dev
+  npx prisma db seed             (attention : efface tout et remet les donnees d'exemple)
+  npm run dev
+
+Pour verifier les calculs (progression, classement, saisie) :
+  npm test
 
 Pour ajouter les nouveaux sports a une base qui contient deja des donnees :
   npm run sports
 (Ne pas lancer le seed dans ce cas : il efface tout.)
-
-Compte d'exemple : lucas.martin@mail.fr / password123
-
