@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 // Pour chaque groupe lu, on demande aussi ses disciplines et ses membres.
 const avecDetails = {
   disciplines: { include: { discipline: true }, orderBy: { discipline_id: "asc" } },
-  membres: { include: { utilisateur: true } },
+  membres: { include: { utilisateur: true }, orderBy: { date_adhesion: "asc" } },
 } as const;
 
 export const groupRepository = {
@@ -52,12 +52,35 @@ export const groupRepository = {
     return prisma.membre_Groupe.create({ data: { utilisateur_id, groupe_id } });
   },
 
+  removeMember(utilisateur_id: number, groupe_id: number) {
+    return prisma.membre_Groupe.delete({
+      where: { utilisateur_id_groupe_id: { utilisateur_id, groupe_id } },
+    });
+  },
+
+  update(id: number, data: { nom?: string; code_invitation?: string }) {
+    return prisma.groupe.update({ where: { id }, data, include: avecDetails });
+  },
+
+  // Efface aussi ses défis et ses adhésions (onDelete: Cascade), mais pas les performances
+  deleteById(id: number) {
+    return prisma.groupe.delete({ where: { id } });
+  },
+
   // Les performances des membres, de la meilleure à la moins bonne.
   // À égalité, la plus ancienne passe devant.
-  findPerformances(userIds: number[], discipline: Discipline) {
+  // periode : seulement les séances entre ces deux dates (pour un défi)
+  findPerformances(
+    userIds: number[],
+    discipline: Discipline,
+    periode?: { date_debut: Date; date_fin: Date }
+  ) {
     return prisma.performance.findMany({
-      where: { utilisateur_id: { in: userIds }, discipline_id: discipline.id },
-      include: { utilisateur: true },
+      where: {
+        utilisateur_id: { in: userIds },
+        discipline_id: discipline.id,
+        date_seance: periode && { gte: periode.date_debut, lte: periode.date_fin },
+      },
       orderBy: [
         { valeur: discipline.ordre_tri === "ASC" ? "asc" : "desc" },
         { date_seance: "asc" },

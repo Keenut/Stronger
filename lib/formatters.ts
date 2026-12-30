@@ -26,7 +26,23 @@ export function parsePerformanceValue(texte: string, unite: string): number {
   if (UNITES_ENTIERES.includes(unite) && !Number.isInteger(nombre)) {
     throw new ApiError(400, "Il faut un nombre entier. Exemple : 12.");
   }
+  // Une décimale pour une charge (62,5 kg), deux pour une distance (6,45 m)
+  const decimales = unite === "kg" ? 1 : 2;
+  if (Number(nombre.toFixed(decimales)) !== nombre) {
+    throw new ApiError(400, "Trop de chiffres après la virgule (" + decimales + " maximum).");
+  }
   return nombre;
+}
+
+// 1452 redevient "24:12", 62.5 redevient "62,5" : ce qu'il faut remettre dans le formulaire
+export function formatSaisie(valeur: number, unite: string): string {
+  return unite === "mm:ss" ? formatPerformanceValue(valeur, unite) : String(valeur).replace(".", ",");
+}
+
+// 9.25 devient "+9,3 %"
+export function formatProgression(progression: number): string {
+  const arrondi = Math.round(progression * 10) / 10;
+  return (arrondi > 0 ? "+" : "") + String(arrondi).replace(".", ",") + " %";
 }
 
 // 1452 devient "24:12", 62.5 devient "62,5 kg", 1 devient "1 set"

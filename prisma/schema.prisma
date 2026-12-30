@@ -30,6 +30,7 @@ model Utilisateur {
   performances      Performance[]
   groupes_crees     Groupe[]        @relation("GroupeCreateur")
   adhesions         Membre_Groupe[]
+  defis_crees       Defi[]
 
   @@map("utilisateur")
 }
@@ -42,6 +43,7 @@ model Discipline {
 
   performances Performance[]
   groupes      Groupe_Discipline[]
+  defis        Defi[]
 
   @@map("discipline")
 }
@@ -71,6 +73,7 @@ model Groupe {
   createur        Utilisateur         @relation("GroupeCreateur", fields: [createur_id], references: [id])
   disciplines     Groupe_Discipline[]
   membres         Membre_Groupe[]
+  defis           Defi[]
 
   @@map("groupe")
 }
@@ -98,4 +101,22 @@ model Membre_Groupe {
 
   @@id([utilisateur_id, groupe_id])
   @@map("membre_groupe")
+}
+
+// Un défi : un classement limité à une période, dans une discipline du groupe
+model Defi {
+  id            Int         @id @default(autoincrement())
+  nom           String
+  date_debut    DateTime
+  date_fin      DateTime    // le dernier jour compte aussi
+  groupe_id     Int
+  discipline_id Int
+  createur_id   Int
+  date_creation DateTime    @default(now())
+
+  groupe        Groupe      @relation(fields: [groupe_id], references: [id], onDelete: Cascade)
+  discipline    Discipline  @relation(fields: [discipline_id], references: [id], onDelete: Cascade)
+  createur      Utilisateur @relation(fields: [createur_id], references: [id], onDelete: Cascade)
+
+  @@map("defi")
 }

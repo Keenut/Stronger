@@ -7,6 +7,14 @@ import { sports } from "./sports";
 
 const prisma = new PrismaClient();
 
+// La date d'il y a (ou dans) quelques jours, à minuit. Sert au défi "en cours".
+function dansJours(jours: number) {
+  const date = new Date();
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCDate(date.getUTCDate() + jours);
+  return date;
+}
+
 async function main() {
   // 1. On vide les tables
   await prisma.performance.deleteMany();
@@ -52,8 +60,10 @@ async function main() {
       { utilisateur_id: lucas.id, discipline_id: course5.id, valeur: 1503, date_seance: new Date("2026-11-15") },
       { utilisateur_id: lucas.id, discipline_id: squat.id, valeur: 80, date_seance: new Date("2026-11-12") },
       { utilisateur_id: lucas.id, discipline_id: course5.id, valeur: 1600, date_seance: new Date("2026-11-08") },
+      { utilisateur_id: yanis.id, discipline_id: course5.id, valeur: 1385, date_seance: new Date("2026-11-06") },
       { utilisateur_id: yanis.id, discipline_id: course5.id, valeur: 1368, date_seance: new Date("2026-11-20") },
       { utilisateur_id: yanis.id, discipline_id: course10.id, valeur: 2830, date_seance: new Date("2026-11-23") },
+      { utilisateur_id: ines.id, discipline_id: course5.id, valeur: 1700, date_seance: new Date("2026-11-04") },
       { utilisateur_id: ines.id, discipline_id: course5.id, valeur: 1530, date_seance: new Date("2026-11-18") },
       { utilisateur_id: ines.id, discipline_id: course10.id, valeur: 3160, date_seance: new Date("2026-11-21") },
       { utilisateur_id: ines.id, discipline_id: couche.id, valeur: 70, date_seance: new Date("2026-11-19") },
@@ -74,6 +84,25 @@ async function main() {
           { utilisateur_id: lucas.id },
           { utilisateur_id: ines.id },
           { utilisateur_id: sarah.id },
+        ],
+      },
+      // Un défi terminé, avec un classement, et un défi en cours, encore vide
+      defis: {
+        create: [
+          {
+            nom: "Le 5 km de novembre",
+            date_debut: new Date("2026-11-10"),
+            date_fin: new Date("2026-11-30"),
+            discipline_id: course5.id,
+            createur_id: yanis.id,
+          },
+          {
+            nom: "Objectif 10 km",
+            date_debut: dansJours(-3),
+            date_fin: dansJours(25),
+            discipline_id: course10.id,
+            createur_id: lucas.id,
+          },
         ],
       },
     },

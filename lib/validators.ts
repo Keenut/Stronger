@@ -16,6 +16,7 @@ export const loginSchema = z.object({
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 
+// Sert à créer une performance et à la modifier
 export const createPerformanceSchema = z.object({
   discipline_id: z.number().int(),
   valeur: z.string(), // "22:30" ou "62,5"
@@ -39,5 +40,24 @@ export const joinGroupSchema = z.object({
   code_invitation: z.string().trim().toUpperCase().optional(),
 });
 
+// Renommer un groupe : la même règle que pour le créer
+export const renameGroupSchema = createGroupSchema.pick({ nom: true });
+
+// Classement par meilleure performance (par défaut) ou par progression
+export const leaderboardTypeSchema = z
+  .enum(["performance", "progression"], "Type de classement inconnu.")
+  .default("performance");
+
+export const createChallengeSchema = z
+  .object({
+    nom: z.string().trim().min(3, "Le nom du défi doit contenir au moins 3 caractères."),
+    discipline_id: z.number().int(),
+    date_debut: z.iso.date("Date de début invalide."),
+    date_fin: z.iso.date("Date de fin invalide."),
+  })
+  .refine((defi) => defi.date_fin >= defi.date_debut, "La fin doit être après le début.");
+
 export type CreateGroupInput = z.infer<typeof createGroupSchema>;
 export type JoinGroupInput = z.infer<typeof joinGroupSchema>;
+export type LeaderboardType = z.infer<typeof leaderboardTypeSchema>;
+export type CreateChallengeInput = z.infer<typeof createChallengeSchema>;

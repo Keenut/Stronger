@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "sports": "tsx --env-file=.env prisma/ajouter-sports.ts"
+    "sports": "tsx --env-file=.env prisma/ajouter-sports.ts",
+    "test": "tsx --test tests/calculs.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
