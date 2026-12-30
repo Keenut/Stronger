@@ -26,3 +26,10 @@ Pour verifier les calculs (progression, classement, saisie) :
 Pour ajouter les nouveaux sports a une base qui contient deja des donnees :
   npm run sports
 (Ne pas lancer le seed dans ce cas : il efface tout.)
+
+USAGE DE L'IA
+Claude, l'assistant IA d'Anthropic, a ete utilise pour :
+  - le cahier des charges (versions 1.1 a 1.3, a partir de la v1.0 de l'equipe) et la maquette
+  - la branche feature/options-v2 : US-7 a US-11, le demarrage par Docker, les etats
+    vides de US-3 et US-5, le controle des decimales et les tests automatiques
+Les commits ecrits avec Claude le mentionnent dans leur message.
